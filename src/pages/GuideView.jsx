@@ -40,5 +40,12 @@ export default function GuideView() {
       </>
     )
   }
-  return <GuidePage guide={guide} />
+    return (
+    <>
+      <Link className="back-link" to={`/guides/${guide.game.slug}`}>
+        ← {guide.game.name}
+      </Link>
+      <GuidePage guide={guide} />
+    </>
+  )
 }

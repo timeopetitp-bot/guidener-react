@@ -1,60 +1,55 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
-import { listGuides, saveGuide } from '../lib/guide-store.js'
-
-// Défini HORS du composant : il n'est pas recréé à chaque affichage
-const TEST_GUIDE = {
-  title: 'Test guide with blocks',
-  game: { name: 'Elden Ring', slug: 'elden-ring' },
-  category: { name: 'Strategy guides', slug: 'strategy-guides' },
-  icon: 'fa-book',
-  theme: {
-    background: '#1a1d24',
-    backgroundImage: '',
-    textColor: '#e6e8ec',
-    accentColor: '#b3262e',
-    fontSize: 16,
-  },
-  blocks: [
-    { type: 'heading', text: 'Getting started', color: '', size: 28 },
-    { type: 'text', text: 'First line.\nSecond line, after a line break.', color: '', size: 16 },
-    { type: 'image', url: 'https://picsum.photos/id/237/600/300', caption: 'A test image', width: 60 },
-    {
-      type: 'tierlist',
-      tiers: [
-        { label: 'S', color: '#ff7f7f', items: ['Sword', 'Bow'] },
-        { label: 'A', color: '#ffbf7f', items: ['Shield'] },
-        { label: 'B', color: '#ffdf7f', items: [] },
-      ],
-    },
-  ],
-}
+import { listGames } from '../lib/guide-store.js'
+import { addTestGuides } from '../lib/test-data.js'
 
 export default function Guides() {
-  const [guides, setGuides] = useState([])
+  // undefined = en cours de chargement, sinon le tableau des jeux
+  const [games, setGames] = useState(undefined)
 
   useEffect(() => {
-    listGuides().then(setGuides)
+    listGames().then(setGames)
   }, [])
 
-  async function addTestGuide() {
-    await saveGuide({ id: crypto.randomUUID(), ...TEST_GUIDE })
-    setGuides(await listGuides())
+  async function handleAddTestGuides() {
+    await addTestGuides()
+    setGames(await listGames())
+  }
+
+  // On prépare ce qu'on va afficher selon l'état (loading / vide / liste)
+  let content
+  if (games === undefined) {
+    content = <p>Loading…</p>
+  } else if (games.length === 0) {
+    content = <p>No guides yet.</p>
+  } else {
+    content = (
+      <div className="game-grid">
+        {games.map((game) => (
+          <Link className="game-card" to={`/guides/${game.slug}`} key={game.slug}>
+            <strong>{game.name}</strong>
+            <span>
+              {game.count} {game.count > 1 ? 'guides' : 'guide'}
+            </span>
+          </Link>
+        ))}
+      </div>
+    )
   }
 
   return (
-    <section className="hero">
-      <h1>Guides</h1>
-      <button className="btn-guidener" type="button" onClick={addTestGuide}>
-        Add a test guide
-      </button>
-      <ul>
-        {guides.map((g) => (
-          <li key={g.id}>
-            <Link to={`/guides/${g.game.slug}/${g.id}`}>{g.title}</Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      <section className="hero">
+        <h1>Guides</h1>
+        <p>Pick a game to browse its guides.</p>
+        {/* Ce bouton n'existe qu'avec "npm run dev" (jamais en production) */}
+        {import.meta.env.DEV && (
+          <button className="btn-guidener" type="button" onClick={handleAddTestGuides}>
+            Add test guides (dev only)
+          </button>
+        )}
+      </section>
+      {content}
+    </>
   )
 }
