@@ -3,15 +3,20 @@
     --sidebar-width-collapsed: 80px;
     --topbar-height: 64px;
 
-    --bg: #0f1115;            /* fond de page */
-    --topbar-bg: #07080a;     /* barre du haut */
-    --surface: #1a1d24;       /* cartes, formulaires */
+    --bg: #0f1115;
+    /* fond de page */
+    --topbar-bg: #07080a;
+    /* barre du haut */
+    --surface: #1a1d24;
+    /* cartes, formulaires */
     --border: rgba(255, 255, 255, 0.1);
     --text: #e6e8ec;
     --muted: #9aa0ab;
-    --accent: #b3262e;        /* rouge du logo */
+    --accent: #b3262e;
+    /* rouge du logo */
 
-    --sidebar-bg: #d9d3c5;    /* parchemin */
+    --sidebar-bg: #d9d3c5;
+    /* parchemin */
     --sidebar-text: #2b2d33;
 }
 
@@ -44,9 +49,9 @@ main {
 
 .sidebar-header {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px;
+    flex-direction: column;
+    /* burger en haut, logo en dessous */
+    align-items: flex-start;
 }
 
 .sidebar .logo {
@@ -56,6 +61,13 @@ main {
 }
 
 .sidebar-toggle {
+    /* Boîte de la taille du menu réduit (80px) et de la barre du haut (64px) :
+       l'icône est centrée au même endroit, menu ouvert ou réduit. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sidebar-width-collapsed);
+    height: var(--topbar-height);
     background: none;
     border: none;
     color: var(--sidebar-text);
@@ -67,11 +79,19 @@ main {
     outline: none;
 }
 
+.sidebar-brand {
+    display: block;
+    align-self: stretch;
+    /* prend toute la largeur du menu */
+    padding: 0 8px 12px;
+    text-align: center;
+}
+
 .sidebar .nav-link {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 12px 20px;
+    padding: 12px 20px 12px 28px;   /* l'icône (24px) est centrée à 40px, comme réduit */
     color: var(--sidebar-text);
     white-space: nowrap;
 }
@@ -150,13 +170,6 @@ body.sidebar-collapsed .sidebar .label {
     display: none;
 }
 
-body.sidebar-collapsed .sidebar-header {
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px 6px;
-}
-
 body.sidebar-collapsed .sidebar .logo {
     width: 64px;
     height: auto;
@@ -169,16 +182,20 @@ body.sidebar-collapsed .sidebar .nav-link {
 
 /* ---------- Mobile : menu réduit par défaut ---------- */
 @media (max-width: 768px) {
-    body { padding-left: var(--sidebar-width-collapsed); }
-    .sidebar { width: var(--sidebar-width-collapsed); }
-    .topbar { left: var(--sidebar-width-collapsed); }
-    .sidebar .label { display: none; }
+    body {
+        padding-left: var(--sidebar-width-collapsed);
+    }
 
-    .sidebar-header {
-        flex-direction: column;
-        justify-content: center;
-        gap: 10px;
-        padding: 12px 6px;
+    .sidebar {
+        width: var(--sidebar-width-collapsed);
+    }
+
+    .topbar {
+        left: var(--sidebar-width-collapsed);
+    }
+
+    .sidebar .label {
+        display: none;
     }
 
     .sidebar .logo {
@@ -189,6 +206,7 @@ body.sidebar-collapsed .sidebar .nav-link {
     .sidebar .nav-link {
         justify-content: center;
         padding: 12px 0;
+        /* l'icône (24px) est centrée à 40px, comme réduit */
     }
 }
 
@@ -246,106 +264,289 @@ body.sidebar-collapsed .sidebar .nav-link {
 
 /* ===== Éditeur de guides ===== */
 .btn-guidener {
-    display: inline-block; padding: 8px 16px; border: none; border-radius: 8px;
-    background: var(--accent); color: #fff; cursor: pointer;
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
 }
-.btn-guidener:hover { color: #fff; text-decoration: none; filter: brightness(1.1); }
+
+.btn-guidener:hover {
+    color: #fff;
+    text-decoration: none;
+    filter: brightness(1.1);
+}
 
 .editor-layout {
-    display: grid; grid-template-columns: minmax(320px, 420px) 1fr;
-    gap: 24px; align-items: start;
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) 1fr;
+    gap: 24px;
+    align-items: start;
 }
+
 .editor-panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px; position: sticky; top: calc(var(--topbar-height) + 16px);
-    max-height: calc(100vh - var(--topbar-height) - 48px); overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    position: sticky;
+    top: calc(var(--topbar-height) + 16px);
+    max-height: calc(100vh - var(--topbar-height) - 48px);
+    overflow-y: auto;
 }
-.editor-section { font-size: 1rem; margin: 8px 0 12px; color: var(--text); }
-.editor-field { display: block; margin-bottom: 12px; color: var(--muted); font-size: 0.9rem; }
-.editor-field input, .editor-field textarea, .editor-field select {
-    display: block; width: 100%; margin-top: 4px; padding: 8px 10px;
-    background: var(--bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 8px;
+
+.editor-section {
+    font-size: 1rem;
+    margin: 8px 0 12px;
+    color: var(--text);
+}
+
+.editor-field {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.editor-field input,
+.editor-field textarea,
+.editor-field select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 10px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
 }
 
 .guide-meta {
-    margin-bottom: 4px; opacity: 0.7; font-size: 0.8em;
-    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    opacity: 0.7;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 /* Page Guides : jeux, types, guides */
-.game-grid, .guide-grid {
-    display: grid; gap: 16px;
+.game-grid,
+.guide-grid {
+    display: grid;
+    gap: 16px;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
+
 .game-card {
-    display: flex; flex-direction: column; gap: 4px; padding: 24px 16px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 24px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
     color: var(--text);
 }
-.game-card span { color: var(--muted); font-size: 0.9rem; }
-.game-card:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
 
-.category-title { margin: 32px 0 16px; font-size: 1.3rem; }
+.game-card span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.game-card:hover {
+    border-color: var(--accent);
+    color: #fff;
+    text-decoration: none;
+}
+
+.category-title {
+    margin: 32px 0 16px;
+    font-size: 1.3rem;
+}
 
 .guide-card {
-    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
     color: var(--text);
 }
-.guide-card i { width: 24px; text-align: center; color: var(--accent); font-size: 1.2rem; }
-.guide-card:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
-.editor-field input[type="color"] { height: 38px; padding: 2px; }
-.block-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
-.block-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-.block-head strong { flex: 1; text-transform: capitalize; }
-.btn-small {
-    background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 2px 10px; cursor: pointer;
+
+.guide-card i {
+    width: 24px;
+    text-align: center;
+    color: var(--accent);
+    font-size: 1.2rem;
 }
-.btn-small:hover { border-color: var(--accent); }
-.add-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.guide-card:hover {
+    border-color: var(--accent);
+    color: #fff;
+    text-decoration: none;
+}
+
+.editor-field input[type="color"] {
+    height: 38px;
+    padding: 2px;
+}
+
+.block-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.block-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.block-head strong {
+    flex: 1;
+    text-transform: capitalize;
+}
+
+.btn-small {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 10px;
+    cursor: pointer;
+}
+
+.btn-small:hover {
+    border-color: var(--accent);
+}
+
+.add-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
 /* ===== Affichage d'un guide ===== */
 .guide-page {
-    padding: 32px; min-height: 300px; border: 1px solid var(--border);
-    border-radius: 12px; background-size: cover; background-position: center;
+    padding: 32px;
+    min-height: 300px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
 }
+
 .guide-page h1 {
     border-bottom: 3px solid var(--guide-accent, var(--accent));
-    padding-bottom: 8px; margin-bottom: 24px;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
 }
-.guide-page h2 { color: var(--guide-accent, var(--accent)); margin: 24px 0 12px; }
-.guide-page figure { margin: 16px 0; }
-.guide-page img { max-width: 100%; height: auto; border-radius: 8px; }
-.guide-page figcaption { opacity: 0.7; font-size: 0.85em; }
 
-.tierlist { margin: 16px 0; border: 1px solid var(--border); }
-.tier-row { display: flex; border-bottom: 1px solid var(--border); background: rgba(0, 0, 0, 0.25); }
-.tier-label {
-    flex: 0 0 80px; display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 1.5rem; color: #111;
+.guide-page h2 {
+    color: var(--guide-accent, var(--accent));
+    margin: 24px 0 12px;
 }
-.tier-items { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; min-height: 64px; align-items: center; }
-.tier-item { padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+
+.guide-page figure {
+    margin: 16px 0;
+}
+
+.guide-page img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.guide-page figcaption {
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+
+.tierlist {
+    margin: 16px 0;
+    border: 1px solid var(--border);
+}
+
+.tier-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.tier-label {
+    flex: 0 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #111;
+}
+
+.tier-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    min-height: 64px;
+    align-items: center;
+}
+
+.tier-item {
+    padding: 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
 
 
 @media (max-width: 992px) {
-    .editor-layout { grid-template-columns: 1fr; }
-    .editor-panel { position: static; max-height: none; }
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-panel {
+        position: static;
+        max-height: none;
+    }
 }
 
 /* ===== Édition directement sur l'aperçu ===== */
-.guide-page:focus { outline: none; }
-.guide-page [contenteditable] { min-height: 1.4em; }
-.guide-page [contenteditable]:hover { outline: 1px dashed var(--border); outline-offset: 4px; }
+.guide-page:focus {
+    outline: none;
+}
+
+.guide-page [contenteditable] {
+    min-height: 1.4em;
+}
+
+.guide-page [contenteditable]:hover {
+    outline: 1px dashed var(--border);
+    outline-offset: 4px;
+}
+
 .guide-page [contenteditable]:focus,
 .guide-page figure:focus,
 .guide-page .tierlist:focus {
     outline: 2px solid var(--guide-accent, var(--accent));
     outline-offset: 4px;
 }
-/* Texte grisé quand un élément est vide, pour qu'on voie où cliquer */
-.guide-page [contenteditable]:empty::before { content: 'Type here…'; opacity: 0.4; }
 
-.editor-note { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+/* Texte grisé quand un élément est vide, pour qu'on voie où cliquer */
+.guide-page [contenteditable]:empty::before {
+    content: 'Type here…';
+    opacity: 0.4;
+}
+
+.editor-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}

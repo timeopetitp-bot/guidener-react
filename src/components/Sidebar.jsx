@@ -13,9 +13,6 @@ export default function Sidebar({ onToggle }) {
   return (
     <aside className="sidebar" id="sidebar">
       <div className="sidebar-header">
-        <NavLink className="sidebar-brand" to="/">
-          <img src={logo} alt="guidener logo" className="logo" />
-        </NavLink>
         <button
           className="sidebar-toggle"
           type="button"
@@ -24,6 +21,9 @@ export default function Sidebar({ onToggle }) {
         >
           <i className="fas fa-bars"></i>
         </button>
+        <NavLink className="sidebar-brand" to="/">
+          <img src={logo} alt="guidener logo" className="logo" />
+        </NavLink>
       </div>
       <ul className="nav flex-column">
         {links.map(link => (
