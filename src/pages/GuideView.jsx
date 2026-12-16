@@ -4,10 +4,9 @@ import { getGuide } from '../lib/guide-store.js'
 import GuidePage from '../components/GuidePage.jsx'
 
 export default function GuideView() {
-  const { id } = useParams() // lit ":id" dans l'adresse /guides/:gameSlug/:id
+  const { id } = useParams()
 
-  // Trois états possibles pour "guide" :
-  //   undefined = en cours de chargement, null = introuvable, objet = trouvé
+  // undefined = chargement, null = introuvable, objet = trouvé
   const [guide, setGuide] = useState(undefined)
 
   useEffect(() => {
@@ -15,9 +14,6 @@ export default function GuideView() {
     getGuide(id).then((result) => {
       if (!cancelled) setGuide(result)
     })
-    // Fonction de nettoyage : si on quitte la page (ou si l'id change) avant la
-    // réponse, on ignore le résultat. Indispensable quand Supabase répondra
-    // avec un délai.
     return () => {
       cancelled = true
     }
@@ -36,14 +32,18 @@ export default function GuideView() {
     return (
       <>
         <p>Guide not found.</p>
-        <Link to="/guides">← Back to guides</Link>
+        <Link className="back-link" to="/guides">← Back to guides</Link>
       </>
     )
   }
-    return (
+
+  return (
     <>
       <Link className="back-link" to={`/guides/${guide.game.slug}`}>
         ← {guide.game.name}
+      </Link>
+      <Link className="back-link ml-3" to={`/editor/${guide.id}`}>
+        Edit this guide
       </Link>
       <GuidePage guide={guide} />
     </>

@@ -553,3 +553,7 @@ body.sidebar-collapsed .sidebar .nav-link {
 
 .back-link { display: inline-block; margin-bottom: 16px; color: var(--muted); }
 .back-link:hover { color: #fff; text-decoration: none; }
+
+.btn-small:disabled { opacity: 0.4; cursor: default; }
+.btn-small:disabled:hover { border-color: var(--border); }
+.editor-error { margin-right: 12px; color: #ff6b6b; }

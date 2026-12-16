@@ -9,7 +9,7 @@ export default function TierList({ block }) {
             {tier.label}
           </div>
           <div className="tier-items">
-            {(tier.items || []).map((name, i) => (
+            {(tier.items || []).filter((name) => name.trim()).map((name, i) => (
               <span className="tier-item" key={i}>
                 {name}
               </span>

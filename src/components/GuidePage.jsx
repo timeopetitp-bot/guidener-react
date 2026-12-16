@@ -25,7 +25,7 @@ export default function GuidePage({ guide }) {
       )}
       <h1>{guide.title || 'Untitled guide'}</h1>
       {blocks.map((block, index) => (
-        <Block key={index} block={block} />
+        <Block key={block.id ?? index} block={block} />
       ))}
     </article>
   )

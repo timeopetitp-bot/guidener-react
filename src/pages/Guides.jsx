@@ -42,6 +42,7 @@ export default function Guides() {
       <section className="hero">
         <h1>Guides</h1>
         <p>Pick a game to browse its guides.</p>
+        <Link className="btn-guidener mr-2" to="/editor">+ New guide</Link>
         {/* Ce bouton n'existe qu'avec "npm run dev" (jamais en production) */}
         {import.meta.env.DEV && (
           <button className="btn-guidener" type="button" onClick={handleAddTestGuides}>

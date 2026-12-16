@@ -7,6 +7,7 @@ import GuideView from './pages/GuideView.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Login from './pages/Login.jsx'
+import Editor from './pages/Editor.jsx'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="guides" element={<Guides />} />
         <Route path="guides/:gameSlug" element={<GameGuides />} />
         <Route path="guides/:gameSlug/:id" element={<GuideView />} />
+        <Route path="editor/:id?" element={<Editor />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
         <Route path="login" element={<Login />} />

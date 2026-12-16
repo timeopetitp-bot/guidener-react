@@ -43,6 +43,9 @@ function normalizeGuide(raw) {
   if (!GUIDE_ICONS[guide.icon]) {
     guide.icon = 'fa-book'
   }
+    guide.blocks = (guide.blocks || []).map((block) =>
+    block.id ? block : { ...block, id: crypto.randomUUID() },
+  )
   return guide
 }
 
