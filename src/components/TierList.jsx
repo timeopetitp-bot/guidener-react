@@ -1,8 +1,8 @@
-export default function TierList({ block }) {
+export default function TierList({ block, editable = false }) {
   const tiers = block.tiers || []
 
   return (
-    <div className="tierlist">
+        <div className="tierlist" tabIndex={editable ? 0 : undefined}>
       {tiers.map((tier, index) => (
         <div className="tier-row" key={index}>
           <div className="tier-label" style={{ background: tier.color }}>

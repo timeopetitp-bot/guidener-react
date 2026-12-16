@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import {
   GUIDE_ICONS,
@@ -6,6 +6,7 @@ import {
   listCategories,
   saveGuide,
   slugify,
+  uploadImage,
 } from '../../lib/guide-store.js'
 import { DEFAULT_THEME, createBlock, finalizeRef, cleanBlock } from '../../lib/guide-model.js'
 import GuidePage from '../GuidePage.jsx'
@@ -32,6 +33,7 @@ export default function EditorForm({ initialGuide }) {
   const [status, setStatus] = useState(null) // null | { kind: 'error' | 'saved', text? }
   const [knownGames, setKnownGames] = useState([])
   const [knownCategories, setKnownCategories] = useState([])
+  const fileInput = useRef(null) // le <input type="file"> caché du bouton "+ Upload image"
 
   // Suggestions : les jeux et types déjà utilisés par d'autres guides
   useEffect(() => {
@@ -88,6 +90,27 @@ export default function EditorForm({ initialGuide }) {
       const [moved] = blocks.splice(index, 1) // on retire le bloc...
       blocks.splice(target, 0, moved) // ...et on le remet à sa nouvelle place
       return { ...g, blocks }
+    })
+  }
+
+  // Insère des images (collées, déposées ou choisies) juste après le bloc "afterBlockId",
+  // ou à la fin si c'est null. uploadImage les réduit d'abord : c'est asynchrone.
+  async function insertImages(files, afterBlockId) {
+    let newBlocks
+    try {
+      const urls = await Promise.all(files.map((file) => uploadImage(file)))
+      newBlocks = urls.map((url) => ({ ...createBlock('image'), url }))
+    } catch (error) {
+      setStatus({ kind: 'error', text: error.message })
+      return
+    }
+    // Pendant l'attente, le guide a pu changer : on part donc de l'état LE PLUS RÉCENT (g)
+    change((g) => {
+      const index = g.blocks.findIndex((b) => b.id === afterBlockId)
+      const position = index === -1 ? g.blocks.length : index + 1
+      const next = [...g.blocks]
+      next.splice(position, 0, ...newBlocks)
+      return { ...g, blocks: next }
     })
   }
 
@@ -227,6 +250,24 @@ export default function EditorForm({ initialGuide }) {
                 {label}
               </button>
             ))}
+                        <button
+              className="btn-small"
+              type="button"
+              onClick={() => fileInput.current.click()}
+            >
+              + Upload image
+            </button>
+            <input
+              ref={fileInput}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              multiple
+              hidden
+              onChange={(e) => {
+                insertImages([...e.target.files], null) // on copie la liste d'abord...
+                e.target.value = '' // ...puis on vide le champ, pour pouvoir re-choisir le même fichier
+              }}
+            />
           </div>
         </div>
 
@@ -235,6 +276,7 @@ export default function EditorForm({ initialGuide }) {
           editable
           onTitleChange={(title) => updateGuide({ title })}
           onBlockChange={updateBlock}
+          onInsertImages={insertImages}
         />
       </div>
 

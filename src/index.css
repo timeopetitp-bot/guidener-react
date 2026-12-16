@@ -557,3 +557,6 @@ body.sidebar-collapsed .sidebar .nav-link {
 .btn-small:disabled { opacity: 0.4; cursor: default; }
 .btn-small:disabled:hover { border-color: var(--border); }
 .editor-error { margin-right: 12px; color: #ff6b6b; }
+
+/* Chaque bloc est enveloppé dans un <div> qui sert à le retrouver : il ne doit rien changer visuellement */
+.guide-block { display: contents; }

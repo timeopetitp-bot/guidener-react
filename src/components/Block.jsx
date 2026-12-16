@@ -3,12 +3,13 @@ import EditableText from './EditableText.jsx'
 import TierList from './TierList.jsx'
 
 // Petit composant interne (non exporté) pour le bloc image
-function ImageBlock({ block }) {
+function ImageBlock({ block, editable }) {
   const src = safeUrl(block.url || '')
   if (!src) return null
 
   return (
-    <figure>
+    // En édition, la figure peut recevoir le focus (contour + collage "après cette image")
+    <figure tabIndex={editable ? 0 : undefined}>
       <img
         src={src}
         alt={block.caption || ''}
@@ -19,7 +20,6 @@ function ImageBlock({ block }) {
   )
 }
 
-// editable : true dans l'éditeur. onChange(changes) : appelée avec ce qui a changé ({ text })
 export default function Block({ block, editable = false, onChange }) {
   const style = {}
   if (block.color) style.color = block.color
@@ -50,9 +50,9 @@ export default function Block({ block, editable = false, onChange }) {
         <p style={{ ...style, whiteSpace: 'pre-wrap' }}>{block.text}</p>
       )
     case 'image':
-      return <ImageBlock block={block} />
+      return <ImageBlock block={block} editable={editable} />
     case 'tierlist':
-      return <TierList block={block} />
+      return <TierList block={block} editable={editable} />
     default:
       return null
   }
