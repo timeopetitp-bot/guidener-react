@@ -230,7 +230,12 @@ export default function EditorForm({ initialGuide }) {
           </div>
         </div>
 
-        <GuidePage guide={guide} />
+        <GuidePage
+          guide={guide}
+          editable
+          onTitleChange={(title) => updateGuide({ title })}
+          onBlockChange={updateBlock}
+        />
       </div>
 
       <datalist id="gamesList">
